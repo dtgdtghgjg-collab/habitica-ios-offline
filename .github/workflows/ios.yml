@@ -41,6 +41,23 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      # The schemes are committed in Habitica.xcodeproj/xcshareddata/xcschemes,
+      # so nothing has to be copied around. What matters is that xcodebuild
+      # resolves the scheme *through the workspace*: the workspace also holds
+      # Habitica Models/Database/API Client projects, and a failure there shows
+      # up as the misleading "does not contain a scheme named Habitica".
+      - name: Show workspace schemes
+        run: |
+          set +e
+          xcodebuild -workspace Habitica.xcworkspace -list > list.log 2>&1
+          status=$?
+          cat list.log
+          if [ $status -ne 0 ]; then
+            echo "xcodebuild -list failed (exit $status); scheme lookup itself is broken" >&2
+            grep -E "xcodebuild: error:|error: " list.log >&2 || true
+          fi
+          exit 0
+
       # Builds against the *device* SDK so the resulting bundle can run on a
       # real iPhone, unlike a simulator build. Signing is disabled on purpose:
       # SideStore re-signs the .ipa on the phone with a free Apple ID, and an
@@ -50,13 +67,68 @@ jobs:
       # The app links Habitica_Models, Habitica_Database and Habitica_API_Client,
       # which are separate projects joined only by Habitica.xcworkspace, so the
       # build must go through -workspace (not -project).
-      - name: Build Habitica (device, unsigned)
-        id: build
+      #
+      # SPM dependencies are resolved here explicitly; a resolution failure is
+      # reported on its own instead of being buried inside the build log.
+      - name: Resolve Swift packages
+        id: resolve
         run: |
           set +e
           xcodebuild \
             -workspace Habitica.xcworkspace \
             -scheme Habitica \
+            -resolvePackageDependencies \
+            -derivedDataPath build/DerivedData > resolve.log 2>&1
+          status=$?
+          tail -n 40 resolve.log
+          echo "resolve_exit_code=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Build Habitica (device, unsigned)
+        id: build
+        run: |
+          set +e
+          SCHEME="Habitica"
+          # Run only: the exact "Habitica" scheme if it exists in the workspace,
+          # otherwise the first "Habitica*" scheme whose .xcscheme is not a
+          # test or extension scheme. Scheme names with spaces are kept intact.
+          scheme_list() {
+            xcodebuild -workspace Habitica.xcworkspace -list 2>/dev/null \
+              | sed -n '/Schemes:/,$p' \
+              | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' \
+              | grep -vE '^$|^Schemes:$'
+          }
+          available="$(scheme_list)"
+          if ! printf '%s\n' "$available" | grep -qx "Habitica"; then
+            SCHEME=""
+            printf '%s\n' "$available" | while IFS= read -r candidate; do
+              case "$candidate" in
+                Habitica*) ;;
+                *) continue ;;
+              esac
+              scheme_file="Habitica.xcodeproj/xcshareddata/xcschemes/${candidate}.xcscheme"
+              [ -f "$scheme_file" ] || continue
+              # A scheme that only builds a test bundle or an extension is not
+              # the app scheme.
+              if grep -qE 'BlueprintName = "Habitica (Tests|UI Tests|WidgetsExtension|Intents|IntentsUI|Snapshots)"' "$scheme_file"; then
+                continue
+              fi
+              echo "$candidate"
+              break
+            done > /tmp/scheme.fallback
+            SCHEME="$(cat /tmp/scheme.fallback)"
+          fi
+          if [ -z "${SCHEME}" ]; then
+            {
+              echo "error: no buildable Habitica scheme found in Habitica.xcworkspace"
+              printf '%s\n' "$available"
+            } > build.log
+            echo "exit_code=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Using scheme: ${SCHEME}"
+          xcodebuild \
+            -workspace Habitica.xcworkspace \
+            -scheme "${SCHEME}" \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build/DerivedData \
@@ -73,8 +145,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -f build.log ]; then
-            echo "build.log missing" >&2
-            exit 0
+            echo "error: build.log missing (build step never started)" > build.log
           fi
           {
             echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
@@ -82,9 +153,18 @@ jobs:
             echo "Exit code: ${{ steps.build.outputs.exit_code }}"
             echo
             echo '```'
-            grep -E "(^|[^a-zA-Z])error: " build.log \
-              | sed -E 's#^/Users/runner/work/[^ ]*/##' \
-              | head -n 300 || true
+            # xcodebuild reports some failures (missing scheme, missing
+            # workspace, unresolved package) as bare "xcodebuild: error:" lines
+            # without a file path, plus Swift/SwiftPM errors as
+            # "<file>:<line>:<col>: error: ...". Capture both, and also the
+            # "error" lines emitted by the resolve step above.
+            {
+              grep -E "(^|[^a-zA-Z])error: |\*\* BUILD FAILED \*\*|An error occurred" build.log || true
+              if [ -f resolve.log ] && [ "${{ steps.resolve.outputs.resolve_exit_code }}" != "0" ]; then
+                echo "--- package resolution failed ---"
+                grep -E "error: |xcodebuild: error:" resolve.log || true
+              fi
+            } | sed -E 's#^/Users/runner/work/[^ ]*/##' | head -n 300
             echo '```'
           } > errors.txt
           cat errors.txt >> "$GITHUB_STEP_SUMMARY"
