@@ -52,21 +52,6 @@ public struct PrintNetworkErrorHandler: NetworkErrorHandler {
     }
 }
 
-extension UIAlertController {
-    public func show(animated flag: Bool = true, completion: (() -> Void)? = nil) {
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        window.rootViewController = UIViewController()
-        window.backgroundColor = UIColor.clear
-        window.windowLevel = UIWindow.Level.alert
-        
-        if let rootViewController = window.rootViewController {
-            window.makeKeyAndVisible()
-            
-            rootViewController.present(self, animated: flag, completion: completion)
-        }
-    }
-}
-
 public struct CallbackNetworkErrorHandler: NetworkErrorHandler {
     let onError: (NetworkError) -> Void
     
