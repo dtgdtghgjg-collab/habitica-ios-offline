@@ -107,11 +107,17 @@ jobs:
               esac
               scheme_file="Habitica.xcodeproj/xcshareddata/xcschemes/${candidate}.xcscheme"
               [ -f "$scheme_file" ] || continue
-              # A scheme that only builds a test bundle or an extension is not
-              # the app scheme.
-              if grep -qE 'BlueprintName = "Habitica (Tests|UI Tests|WidgetsExtension|Intents|IntentsUI|Snapshots)"' "$scheme_file"; then
+              # The app scheme is the one whose build action emits Habitica.app.
+              # Extension and test schemes also mention Habitica.app in their
+              # profile/test actions, so match only inside the BuildAction block.
+              if ! sed -n '/<BuildAction/,/<\/BuildAction>/p' "$scheme_file" \
+                | grep -q 'BuildableName = "Habitica.app"'; then
                 continue
               fi
+              # Skip scheme names that exist purely for extensions and tests.
+              case "$candidate" in
+                *WidgetsExtension|*Intents|*Snapshots|*Tests|*Testflight*) continue ;;
+              esac
               echo "$candidate"
               break
             done > /tmp/scheme.fallback
