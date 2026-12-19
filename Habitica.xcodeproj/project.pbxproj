@@ -128,6 +128,9 @@
 		0FF1CE00000000000000A023 /* OfflineContentSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A022 /* OfflineContentSeeder.swift */; };
 		0FF1CE00000000000000A025 /* OfflineLocalUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A024 /* OfflineLocalUser.swift */; };
 		0FF1CE00000000000000A027 /* content.json in Resources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A026 /* content.json */; };
+		0FF1CE00000000000000A034 /* HabiticaResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A031 /* HabiticaResponse.swift */; };
+		0FF1CE00000000000000A035 /* APIClientTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A032 /* APIClientTypes.swift */; };
+		0FF1CE00000000000000A036 /* APIEmptyResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF1CE00000000000000A033 /* APIEmptyResponse.swift */; };
 		2919FDDF2091D87A0096A53B /* FaintViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2919FDDE2091D87A0096A53B /* FaintViewController.swift */; };
 		291A5E6226CD35E800E9CD50 /* TutorialStepsProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291A5E6126CD35E800E9CD50 /* TutorialStepsProtocol.swift */; };
 		291CE4B6231E828E0001A243 /* UIColor-Habitica.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291CE4B5231E828D0001A243 /* UIColor-Habitica.swift */; };
@@ -880,15 +883,15 @@
 		0FF1CE00000000000000A014 /* LocalCrit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCrit.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A016 /* LocalDropGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDropGenerator.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A018 /* LocalQuestProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalQuestProgress.swift; sourceTree = "<group>"; };
-				0FF1CE00000000000000A01A /* OfflineEconomyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineEconomyManager.swift; sourceTree = "<group>"; };
-				0FF1CE00000000000000A01C /* OfflineQuestManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineQuestManager.swift; sourceTree = "<group>"; };
-				0FF1CE00000000000000A01E /* OfflineProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineProfile.swift; sourceTree = "<group>"; };
-				0FF1CE00000000000000A020 /* OfflineAchievementManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineAchievementManager.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A01A /* OfflineEconomyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineEconomyManager.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A01C /* OfflineQuestManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineQuestManager.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A01E /* OfflineProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineProfile.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A020 /* OfflineAchievementManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineAchievementManager.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A022 /* OfflineContentSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineContentSeeder.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A024 /* OfflineLocalUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineLocalUser.swift; sourceTree = "<group>"; };
-		0FF1CE00000000000000A031 /* HabiticaResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabiticaResponse.swift; sourceTree = "<group>"; };
-		0FF1CE00000000000000A032 /* APIClientTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientTypes.swift; sourceTree = "<group>"; };
-		0FF1CE00000000000000A033 /* APIEmptyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIEmptyResponse.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A031 /* HabiticaResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Models/HabiticaResponse.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A032 /* APIClientTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Models/APIClientTypes.swift; sourceTree = "<group>"; };
+		0FF1CE00000000000000A033 /* APIEmptyResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Models/APIEmptyResponse.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A026 /* content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content.json; sourceTree = "<group>"; };
 		0FF1CE00000000000000A007 /* OfflineScoreEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineScoreEngine.swift; sourceTree = "<group>"; };
 		0FF1CE00000000000000A009 /* OfflineCronEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineCronEngine.swift; sourceTree = "<group>"; };
@@ -4074,9 +4077,9 @@
 				2526B556D5CCD0754DDFE843 /* CheckParticipationFlow.swift in Sources */,
 				6B2B86527D424DB6D2E8F6D8 /* ChallengeListCard.swift in Sources */,
 		11FBD29CC1529227B4C6DC96 /* ChallengeDetailCards.swift in Sources */,
-		0FF1CE00000000000000A031 /* HabiticaResponse.swift in Sources */,
-		0FF1CE00000000000000A032 /* APIClientTypes.swift in Sources */,
-		0FF1CE00000000000000A033 /* APIEmptyResponse.swift in Sources */,
+				0FF1CE00000000000000A034 /* HabiticaResponse.swift in Sources */,
+				0FF1CE00000000000000A035 /* APIClientTypes.swift in Sources */,
+				0FF1CE00000000000000A036 /* APIEmptyResponse.swift in Sources */,
 		);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

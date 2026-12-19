@@ -17,24 +17,29 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # The app uses iOS 26 APIs under #available(iOS 26.0, *), so it must be
-      # compiled against the Xcode 26 SDK. Try the newest Xcode 26.x present on
-      # the runner first, then fall back through older 26.x releases.
-      - name: Select Xcode 26
+      # The projects and schemes were last upgraded by Xcode 27
+      # (LastUpgradeCheck/LastUpgradeVersion 2700, see "Fix compilation with
+      # XCode 27"). With Xcode 26.x on macos-15, xcodebuild does not resolve
+      # the Habitica scheme in the workspace at all, so the build never
+      # starts. The xcode-27 image provides the matching Xcode 27 toolchain;
+      # its SDK also covers the iOS 26 APIs used under #available checks.
+      # Try the newest Xcode 27.x present on the runner first, then fall back
+      # through older 27.x releases.
+      - name: Select Xcode 27
         run: |
-          for ver in 26.6 26.5 26.4 26.3 26.2 26.1.1 26.1; do
+          for ver in 27.3 27.2 27.1 27.0; do
             if [ -d "/Applications/Xcode_${ver}.app" ]; then
               sudo xcode-select -s "/Applications/Xcode_${ver}.app/Contents/Developer"
               exit 0
             fi
           done
-          echo "No Xcode 26.x found; available:" >&2
+          echo "No Xcode 27.x found; available:" >&2
           ls -1 /Applications | grep -i xcode >&2
           exit 1
 
