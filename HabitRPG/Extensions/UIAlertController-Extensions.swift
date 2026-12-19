@@ -29,6 +29,15 @@ public extension UIAlertController {
         return alertController
     }
 
+    func show(animated flag: Bool = true, completion: (() -> Void)? = nil) {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIViewController()
+        window.backgroundColor = UIColor.clear
+        window.windowLevel = UIWindow.Level.alert
+        window.makeKeyAndVisible()
+        window.rootViewController?.present(self, animated: flag, completion: completion)
+    }
+
     @objc
     func setSourceInCenter(_ view: UIView) {
         if let popoverController = popoverPresentationController {

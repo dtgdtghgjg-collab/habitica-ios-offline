@@ -7,6 +7,7 @@
 //
 import Foundation
 import Habitica_Models
+import FirebaseCore
 import FirebaseRemoteConfig
 
 @objc

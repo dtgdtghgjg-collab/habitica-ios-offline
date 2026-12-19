@@ -10,6 +10,10 @@ import Foundation
 import Habitica_Models
 import ReactiveSwift
 
+extension Notification.Name {
+    static let invalidCredentials = Notification.Name("InvalidCredentialsLogout")
+}
+
 public protocol ErrorMessage {
     var message: String { get }
     var forCode: Int { get }

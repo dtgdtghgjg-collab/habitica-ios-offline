@@ -10,7 +10,8 @@ import UIKit
 import Habitica_Models
 import RealmSwift
 import ReactiveSwift
-import Firebase
+import FirebaseCore
+import FirebaseCrashlytics
 import SwiftyStoreKit
 import StoreKit
 import UserNotifications
@@ -19,7 +20,6 @@ import Down
 import WidgetKit
 import AppAuth
 import AdServices
-import iAd
 
 class HabiticaAppDelegate: UIResponder, MessagingDelegate, UIApplicationDelegate {
     var window: UIWindow?

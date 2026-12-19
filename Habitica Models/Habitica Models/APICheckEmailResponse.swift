@@ -10,6 +10,10 @@ import Foundation
 /// A local response type for email validation operations in standalone/offline mode.
 /// Replaces the API client's APICheckEmailResponse when Habitica_API_Client is removed.
 public class APICheckEmailResponse: NSObject, CheckEmailResponse {
+    public override init() {
+        super.init()
+    }
+
     public var email: String?
     public var valid: Bool = false
     public var error: String?

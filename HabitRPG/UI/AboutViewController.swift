@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import Realm
 import Habitica_Models
 import MessageUI
 import ReactiveSwift
