@@ -130,15 +130,6 @@ extension AccountSettingsViewController: ASAuthorizationControllerDelegate {
         if !name.isEmpty, let userID = OfflineState.shared.currentUserID {
             OfflineProfile.shared.updateProfile(userID: userID, name: name, blurb: nil)
         }
-        return
-        userRepository.loginApple(identityToken: identityToken, name: name, email: "", allowRegister: false).observeResult {[weak self] (result) in
-            switch result {
-            case .success:
-                self?.userRepository.retrieveUser().observeCompleted {}
-            case .failure:
-                ToastManager.show(text: L10n.Login.authenticationError, color: .red)
-            }
-        }
     }
 }
 

@@ -18,6 +18,8 @@ public class HabiticaResponse<T: Decodable>: Decodable {
     public var userV: Int?
     public var notifications: [NotificationProtocol]?
     
+    public init() {}
+
     enum CodingKeys: String, CodingKey {
         case success
         case data
@@ -34,6 +36,7 @@ public class HabiticaResponse<T: Decodable>: Decodable {
         error = try? values.decode(String.self, forKey: .error)
         message = try? values.decode(String.self, forKey: .message)
         userV = (try? values.decode(Int.self, forKey: .userV)) ?? 0
-        notifications = try? values.decode([APINotification].self, forKey: .notifications)
+        // Fully offline: there are no server notifications to decode.
+        notifications = nil
     }
 }

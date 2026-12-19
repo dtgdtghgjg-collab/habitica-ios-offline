@@ -58,10 +58,9 @@ class SocialRepository: BaseRepository<SocialLocalRepository> {
     }
     
     func retrieveChallenges(page: Int, memberOnly: Bool, clearCache: Bool = true) -> Signal<[ChallengeProtocol]?, Never> {
-        if page == 0 && clearCache {
-            localRepository.deleteAllChallenges()
-        }
-        
+        // Fully offline: keep the locally stored challenges. Clearing the
+        // cache before a server refresh that can never happen would delete
+        // them for good.
         return RetrieveChallengesCall(page: page, memberOnly: memberOnly).arraySignal.on(value: {[weak self]challenges in
             guard let challenges = challenges else {
                 return
@@ -563,6 +562,14 @@ class SocialRepository: BaseRepository<SocialLocalRepository> {
     }
     
     func createGroup(_ group: GroupProtocol) -> Signal<GroupProtocol?, Never> {
+        // Fully offline: assign the local identity before saving, since a
+        // managed Realm object's primary key cannot be changed afterwards.
+        if group.id == nil || group.id?.isEmpty == true {
+            group.id = UUID().uuidString
+        }
+        if group.leaderID == nil {
+            group.leaderID = currentUserId
+        }
         localRepository.save(group)
         return CreateGroupCall(group: group)
             .objectSignal.on(value: {[weak self] returnedGroup in
